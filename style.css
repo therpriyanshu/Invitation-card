@@ -1,0 +1,82 @@
+:root {
+  --panel-width: 420px;
+  --frame-w: 360px;
+  --frame-h: 640px;
+  --frame-border: #4b2e24;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  margin: 18px;
+  color: #222;
+}
+
+.app {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* Left preview area */
+.preview { width: var(--frame-w); }
+.swiper { width: var(--frame-w); }
+.swiper-slide { display:flex; justify-content:center; align-items:center; }
+
+.frame {
+  width: var(--frame-w);
+  height: var(--frame-h);
+  border: 14px solid var(--frame-border);
+  box-sizing: border-box;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(180deg,#f5e48a,#9bbd88);
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* required for pointer drag to work reliably on touch */
+  touch-action: none;
+  user-select: none;
+}
+.canvas img { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+
+/* text items */
+.text-item{
+  position:absolute;
+  left:10%;
+  top:10%;
+  padding:6px 10px;
+  cursor:grab;
+  min-width:40px;
+  min-height:26px;
+  white-space:pre-wrap;
+  word-break:break-word;
+  font-size:22px;
+  line-height:1.1;
+  background: rgba(255,255,255,0);
+  color:#220;
+  user-select:none;
+}
+.text-item[contenteditable="true"]{ cursor:text; user-select:text; outline:none; }
+.text-item.selected{ box-shadow:0 0 0 3px rgba(0,123,255,0.16); }
+
+/* controls */
+.controls { width: var(--panel-width); max-width:48vw; }
+.controls h3 { margin:0 0 10px 0; font-weight:600; }
+.btn { display:inline-block; padding:8px 12px; border-radius:6px; border:1px solid #bbb; background:#fff; cursor:pointer; margin-right:8px;}
+.btn-danger{ background:#fef0f0; border-color:#f3b2b2; }
+.control-row{ margin:10px 0; }
+label{ display:block; font-size:12px; color:#666; margin-bottom:6px; }
+input[type="text"], textarea, select, input[type="number"]{ width:100%; padding:8px; border:1px solid #ddd; border-radius:6px; box-sizing:border-box; font-size:14px; }
+textarea{ resize:vertical; min-height:60px; }
+.row{ display:flex; gap:8px; align-items:center; }
+.note{ font-size:13px; color:#666; margin-top:8px; }
+
+/* responsive */
+@media (max-width:900px){
+  .app{ flex-direction:column; align-items:center; }
+  .controls{ width:calc(100% - 40px); margin-top:10px; }
+}
